@@ -29,4 +29,4 @@ Finding _facts_ is your job, never the user's. When a frontier question needs a 
 
 The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.
 
-That confirmation closes the interview; it confirms the design, not a new scope of work. After confirmation, continue only with actions the user explicitly requested, either in the original task or afterward. If no next action was explicitly requested, stop and ask what they want next.
+Confirmation ends the interview: summarize the agreed design and stop. Continue into implementation only if the user explicitly asked you to implement after the interview. Discussing a feature or confirming its design is not that request.
