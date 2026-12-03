@@ -7,7 +7,13 @@ Interview the user relentlessly until you reach a shared understanding. Map this
 
 Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Then wait for the user's answers before the next round.
 
-Format a round like so:
+Choose how to present the round by the question tool you have:
+
+- **`ask_user` form (Copilot)**: put the whole round in one form, one field per question. Number the question in the field `title`; put its full body and `➡️ Recommended answer: <recommendation>` in the field `description`. Use a choice field (`enum` or `oneOf`) or a boolean for yes/no, with the recommendation as `default`. Use a blank string field for an open-ended question. Keep the form `message` to a brief introduction.
+- **`AskUserQuestion` (Claude)**: use it when every question in the round has 2 to 4 distinct choices. Number each `question` and put its full body there, because the user may see only the dialog. Put the recommended choice first, with "(Recommended)" at the end of its label; the tool adds "Other" itself. A call holds up to 4 questions: split a larger round over consecutive calls and collect every answer before recomputing the frontier. If any question is open-ended, present the whole round as text.
+- **No suitable tool**: present the round as text, in the format below.
+
+Text format:
 
 ```
 ❓ **Q1** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
