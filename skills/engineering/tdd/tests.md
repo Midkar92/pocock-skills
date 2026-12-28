@@ -2,7 +2,7 @@
 
 ## Good Tests
 
-**Integration-style**: Test through real interfaces, not mocks of internal parts.
+**Outer test**: goes through a real entry point, with no mocks of internal parts.
 
 ```typescript
 // GOOD: Tests observable behavior
@@ -17,10 +17,19 @@ test("user can checkout with valid cart", async () => {
 Characteristics:
 
 - Tests behavior users/callers care about
-- Uses public API only
+- Goes through an entry point, or calls one rule with values
 - Survives internal refactors
 - Describes WHAT, not HOW
 - One logical assertion per test
+
+**Rule test**: gives one rule its values, so a fault elsewhere cannot fail it.
+
+```typescript
+// GOOD: The subtotal is given, not computed from a cart
+test("orders above the threshold ship free", () => {
+  expect(shippingCost({ subtotal: 51, freeAbove: 50 })).toBe(0);
+});
+```
 
 ## Bad Tests
 

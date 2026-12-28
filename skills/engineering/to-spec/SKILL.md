@@ -12,9 +12,9 @@ The issue tracker and triage label vocabulary should have been provided to you. 
 
 1. Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary throughout the spec, and respect any ADRs in the area you're touching.
 
-2. Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one.
+2. List the outer behaviors that will prove the feature: for each, the public entry point its test goes through and the expected result. Prefer existing entry points to new ones, and use one entry point per behavior. If the project has a test standard, follow it.
 
-Check with the user that these seams match their expectations.
+Check with the user that these behaviors and expected results match their expectations. Approval settles them: implementers may not change them later without asking. Tests of single rules below the entry points are the implementer's choice, so leave them out.
 
 3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
 
@@ -60,8 +60,8 @@ Exception: if a prototype produced a snippet that encodes a decision more precis
 
 A list of testing decisions that were made. Include:
 
-- A description of what makes a good test (only test external behavior, not implementation details)
-- Which modules will be tested
+- The approved outer behaviors, each with its entry point and expected result
+- A description of what makes a good test (only test behavior, not implementation details), or a pointer to the project's test standard
 - Prior art for the tests (i.e. similar types of tests in the codebase)
 
 ## Out of Scope
