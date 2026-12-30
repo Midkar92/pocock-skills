@@ -46,6 +46,7 @@ Present the proposed breakdown as a numbered list. For each ticket, show:
 - **Title**: short descriptive name
 - **Blocked by**: which other tickets (if any) must complete first
 - **What it delivers**: the end-to-end behaviour this ticket makes work
+- **Approved behaviours**: the numbers of the spec's approved behaviours it delivers, or "none" for a prefactoring or refactoring ticket. Without a spec, write your own short numbered list for the user to confirm here
 
 Ask the user:
 
@@ -54,6 +55,8 @@ Ask the user:
 - Should any tickets be merged or split further?
 
 Iterate until the user approves the breakdown.
+
+The acceptance criteria of a ticket are its approved behaviours and nothing else. Leave out "as before" criteria: what must stay the same is settled and has a test (see the `settled` skill).
 
 ### 5. Publish the tickets to the configured tracker
 
@@ -76,8 +79,8 @@ Do NOT close or modify any parent issue.
 
 **Status:** ready-for-agent
 
-- [ ] Acceptance criterion 1
-- [ ] Acceptance criterion 2
+- [ ] Behaviour 3: the approved behaviour and its expected result
+- [ ] Behaviour 4: ...
 
 </local-ticket-template>
 
@@ -93,8 +96,8 @@ The end-to-end behaviour this ticket makes work, from the user's perspective, no
 
 ## Acceptance criteria
 
-- [ ] Criterion 1
-- [ ] Criterion 2
+- [ ] Behaviour 3: the approved behaviour and its expected result
+- [ ] Behaviour 4: ...
 
 ## Blocked by
 

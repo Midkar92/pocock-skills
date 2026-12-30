@@ -7,7 +7,7 @@ description: Test-driven development. Use when the user wants to build features 
 
 TDD is the red → green loop. This skill is the reference that makes that loop produce tests worth keeping: what a good test is, where tests go, the anti-patterns, and the rules of the loop. Every section applies on every cycle: consult them before and during the loop, not after.
 
-When exploring the codebase, read `GLOSSARY.md` (if it exists) so test names and interface vocabulary match the project's domain language, and respect ADRs in the area you're touching. If the project has a test standard, read it too: where it differs from this skill, the project wins.
+When exploring the codebase, read `GLOSSARY.md` (if it exists) so test names and interface vocabulary match the project's domain language, and respect ADRs in the area you're touching. If the project has a test standard, read it too: where it differs from this skill, the project wins. For a game, call the Skill tool with "settled" too: the kind of a test (settled, spec or detail) decides who may change it and what proof it owes, and there `settled` wins over both.
 
 ## What a good test is
 
@@ -24,7 +24,7 @@ A **seam** is the interface where you observe behavior without reaching inside. 
 
 Test each edge case once, at the lowest level that can show it.
 
-**Agree the outer tests first.** Before writing one, confirm with the user the entry point, the behavior and the expected result, with a one-line note on what the test catches and misses. An approved spec or ticket that states them is that confirmation. From then on, an outer expectation changes only when the user or the spec changes it. You choose the rule tests yourself.
+**Agree the outer tests first.** Before writing one, confirm with the user the entry point, the behavior and the expected result, with a one-line note on what the test catches and misses. An approved spec or ticket that states them is that confirmation. Who may change an expectation later depends on the kind of test, as `settled` says. You choose the rule tests yourself.
 
 When the shape of that interface is itself in question (how deep the module is, where the seam belongs, what the interface should expose), call the Skill tool with "codebase-design" for the vocabulary. It is the shared source of the module, interface, depth, seam, adapter, leverage and locality terms, and it is a reference to consult, not a session to run.
 
@@ -36,6 +36,6 @@ When the shape of that interface is itself in question (how deep the module is, 
 
 ## Rules of the loop
 
-- **Red before green.** Write the failing test first, check that it fails for the right reason, then write only enough code to pass it. Don't anticipate future tests or add speculative features.
+- **Red before green.** This binds settled and spec tests; for a detail test the proof is your choice. Write the failing test first, check that it fails for the right reason, then write only enough code to pass it. Don't anticipate future tests or add speculative features.
 - **One slice at a time.** One seam, one test, one minimal implementation per cycle.
 - **Refactoring is not part of the loop.** Extracting a buried rule so that it can be tested is the exception: do it while the existing tests are green. All other refactoring belongs to the review stage (see the `code-review` skill), not the red → green implementation cycle.

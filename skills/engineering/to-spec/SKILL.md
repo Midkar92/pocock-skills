@@ -12,9 +12,9 @@ The issue tracker and triage label vocabulary should have been provided to you. 
 
 1. Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary throughout the spec, and respect any ADRs in the area you're touching.
 
-2. List the outer behaviors that will prove the feature: for each, the public entry point its test goes through and the expected result. Prefer existing entry points to new ones, and use one entry point per behavior. If the project has a test standard, follow it.
+2. List, as numbered items, the outer behaviors that will prove the feature: for each, the public entry point its test goes through and the expected result. Prefer existing entry points to new ones, and use one entry point per behavior. If the project has a test standard, follow it.
 
-Check with the user that these behaviors and expected results match their expectations. Approval settles them: implementers may not change them later without asking. Tests of single rules below the entry points are the implementer's choice, so leave them out.
+Check with the user that these behaviors and expected results match their expectations. Approval binds the tickets of this spec, not later work. In the same message, ask once whether any of them should be settled (the `settled` skill says what that means). Tests of single rules below the entry points are the implementer's choice, so leave them out.
 
 3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
 
@@ -60,7 +60,7 @@ Exception: if a prototype produced a snippet that encodes a decision more precis
 
 A list of testing decisions that were made. Include:
 
-- The approved outer behaviors, each with its entry point and expected result
+- The approved outer behaviors, numbered, each with its entry point and expected result
 - A description of what makes a good test (only test behavior, not implementation details), or a pointer to the project's test standard
 - Prior art for the tests (i.e. similar types of tests in the codebase)
 

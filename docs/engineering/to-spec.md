@@ -29,9 +29,9 @@ So the spec does not validate or decide anything. It records what you decided, i
 
 ## Outer behaviours before prose
 
-Before it writes anything, `to-spec` lists the **outer behaviours** that will prove the feature, and checks them with you. Each one names the public entry point its test goes through and the result it expects. It prefers existing entry points to new ones, with one per behaviour.
+Before it writes anything, `to-spec` lists the **outer behaviours** that will prove the feature, numbered, and checks them with you. It also asks once whether any of them should be settled, which protects them beyond this spec. Each one names the public entry point its test goes through and the result it expects. It prefers existing entry points to new ones, with one per behaviour.
 
-Other skills use that list later. [tdd](https://aihero.dev/skills-tdd) writes those outer tests, and may not change what they expect without asking you. [code-review](https://aihero.dev/skills-code-review) reviews the diff against the spec, so a missing or altered behaviour shows up as a review finding. Tests of single rules are left to the implementer. This is why the expected results deserve your attention here, and not during implementation.
+Other skills use that list later. [tdd](https://aihero.dev/skills-tdd) writes those outer tests. Your approval binds the tickets of this spec, not later work. [code-review](https://aihero.dev/skills-code-review) reviews the diff against the spec, so a missing or altered behaviour shows up as a review finding. Tests of single rules are left to the implementer. This is why the expected results deserve your attention here, and not during implementation.
 
 ## Common questions
 
