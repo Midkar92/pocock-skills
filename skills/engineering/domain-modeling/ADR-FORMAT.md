@@ -21,9 +21,13 @@ Only include these when they add genuine value. Most ADRs won't need them.
 - **Considered Options**: only when the rejected alternatives are worth remembering
 - **Consequences**: only when non-obvious downstream effects need to be called out
 
-## When a decision changes
+## When the project moves on
 
-The code says _what_ the app does, and stays the source of truth for it. An ADR adds _why_. A departure from an ADR needs the user's approval first. Then write a new ADR for the new decision, list the old approach in its Considered Options ("we did this, and dropped it, because..."), and delete the old ADR. Git keeps it. Don't edit an ADR to follow the code. When an ADR fails the bar below, propose deleting it to the user.
+The code says _what_ the app does, and stays the source of truth for it. An ADR adds _why_. When the two drift apart, check whether the ADR's decision, its reason and its rejected options still hold:
+
+- **They hold: refine the wording.** Edit the ADR in place so that its terms match the glossary and the code, and mention it in your report. New rules, values and behaviour go in the code, glossary or design docs.
+- **One no longer holds: replace the ADR.** This is a departure, and the user approves it first; a spec or ticket that plans an ADR edit is not that approval. Then write a new ADR for the new decision, list the old approach in its Considered Options ("we did this, and dropped it, because..."), and delete the old ADR. Git keeps it.
+- **It fails the bar below:** propose deleting it to the user.
 
 ## Numbering
 
